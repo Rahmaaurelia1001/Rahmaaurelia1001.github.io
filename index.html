@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Rahma Aurelia Zami | Portfolio</title>
+  <meta name="description" content="Welcome to the portfolio of Rahma Aurelia Zami, an Information Systems graduate, certified BNSP ICT Project Manager, and Full Stack Developer.">
+  <link rel="stylesheet" href="style.css?v=2.4">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+  <script>
+    // Apply the saved or system theme before the page is drawn
+    (function () {
+      var saved = localStorage.getItem('theme');
+      if (saved === 'light' || (!saved && window.matchMedia('(prefers-color-scheme: light)').matches)) {
+        document.body.classList.add('light-theme');
+      }
+    })();
+  </script>
+  <div class="frame">
+    <header class="top-bar">
+      <span class="hand greeting" id="greeting">hello</span>
+      <nav aria-label="Main">
+        <a href="index.html" aria-current="page">Overview</a>
+        <a href="#projects">Projects</a>
+        <a href="data-analyst.html">Case studies</a>
+        <button id="theme-toggle" class="theme-toggle" aria-label="Toggle theme"><i class="fa-solid fa-moon"></i></button>
+      </nav>
+    </header>
+
+    <main>
+      <div class="board">
+        <section class="panel identity" id="about">
+          <img src="images/avatar.jpg" alt="Rahma Aurelia Zami on graduation day">
+          <h1>Rahma Aurelia Zami</h1>
+          <p class="cert">BNSP Certified ICT Project Manager</p>
+          <p>Information Systems graduate working on systems analysis and web development at the Ministry of Transportation. Skilled in project planning, stakeholder coordination, and business analysis. Open to relocation.</p>
+          <ul class="links" id="contact">
+            <li><a href="mailto:rahmaaureliazami77@gmail.com"><i class="fa-solid fa-envelope"></i>rahmaaureliazami77@gmail.com</a></li>
+            <li><a href="https://www.linkedin.com/in/rahma-aurelia-zami-804765297" target="_blank" rel="noopener"><i class="fa-brands fa-linkedin-in"></i>LinkedIn</a></li>
+            <li><a href="https://github.com/Rahmaaurelia1001" target="_blank" rel="noopener"><i class="fa-brands fa-github"></i>GitHub</a></li>
+          </ul>
+        </section>
+
+        <div class="middle">
+          <section class="panel timeline-panel">
+            <div class="panel-head">
+              <h2 class="hand">my timeline</h2>
+              <div class="legend mono"><span class="work">Projects and work</span><span>Campus</span></div>
+            </div>
+            <ul class="gantt">
+              <li class="axis" aria-hidden="true"><span></span><div class="track years mono"><span>2022</span><span>2023</span><span>2024</span><span>2025</span><span>2026</span></div><span></span></li>
+              <li class="work"><span>PPSDMAP internship</span><div class="track"><i style="--from: 56; --to: 60"></i></div><span class="mono">Sep 2026 - now</span></li>
+              <li class="work"><span>Thesis project</span><div class="track"><i style="--from: 46; --to: 54"></i></div><span class="mono">Nov 25 - Jun 26</span></li>
+              <li><span>Lab Governance &amp; IT</span><div class="track"><i style="--from: 40; --to: 51"></i></div><span class="mono">May 25 - Mar 26</span></li>
+              <li class="work"><span>P2MW team lead</span><div class="track"><i style="--from: 36; --to: 48"></i></div><span class="mono">2025</span></li>
+              <li class="work"><span>PT Telkom internship</span><div class="track"><i style="--from: 36; --to: 38"></i></div><span class="mono">Jan - Feb 2025</span></li>
+              <li><span>Basic Computing Lab</span><div class="track"><i style="--from: 24; --to: 48"></i></div><span class="mono">2024 - 2025</span></li>
+              <li><span>AIESEC</span><div class="track"><i style="--from: 12; --to: 48"></i></div><span class="mono">2023 - 2025</span></li>
+              <li><span>GDSC UI/UX</span><div class="track"><i style="--from: 12; --to: 36"></i></div><span class="mono">2023 - 2024</span></li>
+              <li><span>HMSI Creative Media</span><div class="track"><i style="--from: 12; --to: 36"></i></div><span class="mono">2023 - 2024</span></li>
+              <li><span>Universitas Andalas</span><div class="track"><i style="--from: 0; --to: 60"></i></div><span class="mono">2022 - 2026</span></li>
+            </ul>
+          </section>
+
+          <section class="panel" id="experience">
+            <div class="panel-head">
+              <h2 class="hand">my experience</h2>
+            </div>
+            <ul class="entries">
+              <li>
+                <h3>System Analyst & Web Developer Intern</h3>
+                <span class="mono">PPSDMAP, Ministry of Transportation, Sep 2026 - Present</span>
+                <p>Through the MagangHub program, managed the 3-month development of SIMONIKA, a performance and budget monitoring system now serving 10 users. Coordinated 10 stakeholders, tracked work in Jira, and ran 60+ test scenarios. Also developed SIRENA (Sistem Perencanaan Anggaran), a budget planning system.</p>
+              </li>
+              <li>
+                <h3>System Developer (Thesis Project)</h3>
+                <span class="mono">Universitas Andalas, Nov 2025 - Jun 2026</span>
+                <p>Built a decision support system that identifies students at risk of dropping out with the MFEP method, using 200+ academic records.</p>
+              </li>
+              <li>
+                <h3>Team Leader, Digital Business Project</h3>
+                <span class="mono">P2MW, 2025</span>
+                <p>Led a multidisciplinary team from problem identification to product delivery, coordinating 10+ project activities and 30+ UI/UX prototypes in Figma.</p>
+              </li>
+              <li>
+                <h3>Full Stack Developer Intern</h3>
+                <span class="mono">PT Telkom Indonesia, Jan 2025 - Feb 2025</span>
+                <p>Delivered a WSA ticket monitoring system with 4 functional modules in a 3-member cross-functional team. Built 30+ UI screens and executed 40+ functional test cases.</p>
+              </li>
+            </ul>
+          </section>
+
+          <section class="panel education" id="education">
+            <div class="panel-head"><h2 class="hand">my education</h2></div>
+            <div class="entries">
+              <h3>Universitas Andalas</h3>
+              <span class="mono">2022 - 2026</span>
+              <p>Bachelor of Information Systems</p>
+              <p class="gpa" style="color: var(--text-primary)">3.70 <small>/ 4.00 GPA</small></p>
+              <p>Faculty-Level Campus Activist Star Award, 2026</p>
+            </div>
+            <h2 class="hand toolbox">my toolbox</h2>
+          <dl class="skills">
+            <dt>Development</dt>
+            <dd>PHP, Laravel, Filament, MySQL, PostgreSQL, MongoDB, JavaScript, Java, ASP.NET Web API, Django</dd>
+            <dt>Management and analysis</dt>
+            <dd>Project planning, scope and risk management, requirements gathering, process modeling, ERD and database design, functional testing, ITIL 4</dd>
+            <dt>Tools</dt>
+            <dd>Jira, Trello, Notion, Figma, Git, GitHub, VS Code, Postman, Microsoft Office, Canva</dd>
+            <dt>Languages</dt>
+            <dd>Bahasa Indonesia (native), English (professional, TOEFL 610)</dd>
+          </dl>
+          </section>
+        </div>
+
+        <section class="panel projects-panel" id="projects">
+          <div class="panel-head">
+            <h2 class="hand">my projects</h2>
+            <div class="project-filters">
+              <button class="filter-btn active" data-filter="all" aria-pressed="true">All</button>
+              <button class="filter-btn" data-filter="web" aria-pressed="false">Web</button>
+              <button class="filter-btn" data-filter="analytics" aria-pressed="false">Data</button>
+            </div>
+          </div>
+          <ul class="project-list">
+            <li data-category="web">
+              <button type="button" class="project-row open-project" data-project="simonika">
+                <img src="images/simonika_dashboard.jpg" alt="" width="92" height="60">
+                <span><strong>SIMONIKA</strong><span>Performance and budget monitoring for PPSDMAP</span></span>
+              </button>
+              <a class="repo" href="https://github.com/Rahmaaurelia1001/CAPKIN" target="_blank" rel="noopener" aria-label="SIMONIKA on GitHub"><i class="fa-brands fa-github"></i></a>
+            </li>
+            <li data-category="web">
+              <button type="button" class="project-row open-project" data-project="sirena">
+                <img src="images/sirena_login.jpg" alt="" width="92" height="60">
+                <span><strong>SIRENA</strong><span>Budget planning and approval for PPSDMAP</span></span>
+              </button>
+              <a class="repo" href="https://github.com/Rahmaaurelia1001/SIRENA" target="_blank" rel="noopener" aria-label="SIRENA on GitHub"><i class="fa-brands fa-github"></i></a>
+            </li>
+            <li data-category="web">
+              <button type="button" class="project-row open-project" data-project="dropout">
+                <img src="images/project1.png" alt="" width="92" height="60">
+                <span><strong>Student Dropout Risk System</strong><span>Thesis project with Laravel and the MFEP method</span></span>
+              </button>
+              <a class="repo" href="https://github.com/Rahmaaurelia1001/DropOut" target="_blank" rel="noopener" aria-label="Student Dropout Risk System on GitHub"><i class="fa-brands fa-github"></i></a>
+            </li>
+            <li data-category="web">
+              <button type="button" class="project-row open-project" data-project="wsa-telkom">
+                <img src="images/project3.png" alt="" width="92" height="60">
+                <span><strong>WSA Ticket Monitor</strong><span>Ticket monitoring built during the Telkom internship</span></span>
+              </button>
+              <a class="repo" href="https://github.com/Rahmaaurelia1001/WSA_telkom" target="_blank" rel="noopener" aria-label="WSA Ticket Monitor on GitHub"><i class="fa-brands fa-github"></i></a>
+            </li>
+            <li data-category="web">
+              <button type="button" class="project-row open-project" data-project="cloud-task">
+                <img src="images/project2.png" alt="" width="92" height="60">
+                <span><strong>Task Manager API</strong><span>Stateless REST API with Node.js and Express</span></span>
+              </button>
+              <a class="repo" href="https://github.com/Rahmaaurelia1001/BE_TBCC" target="_blank" rel="noopener" aria-label="Task Manager API on GitHub"><i class="fa-brands fa-github"></i></a>
+            </li>
+            <li data-category="analytics">
+              <button type="button" class="project-row open-project" data-project="siaga">
+                <img src="images/siaga_preview.png" alt="" width="92" height="60">
+                <span><strong>SIAGA Issue Tracker</strong><span>Student sentiment and early warnings for BEM KM UNAND</span></span>
+              </button>
+            </li>
+            <li data-category="analytics">
+              <button type="button" class="project-row open-project" data-project="databencana">
+                <img src="images/databencana_preview.png" alt="" width="92" height="60">
+                <span><strong>DataBencana Visualizer</strong><span>Global natural disasters from 1900 to 2021</span></span>
+              </button>
+            </li>
+            <li data-category="analytics">
+              <button type="button" class="project-row open-project" data-project="elistrik">
+                <img src="images/elistrik_sentiment.jpg" alt="" width="92" height="60">
+                <span><strong>E-Listrik EV Sentiment</strong><span>Naive Bayes on YouTube comments about EV policy</span></span>
+              </button>
+            </li>
+            <li data-category="analytics">
+              <button type="button" class="project-row open-project" data-project="heartcare">
+                <img src="images/heartcare_age_risk.jpg" alt="" width="92" height="60">
+                <span><strong>HeartCare AI</strong><span>Heart disease risk prediction with Random Forest</span></span>
+              </button>
+            </li>
+            <li data-category="analytics">
+              <button type="button" class="project-row open-project" data-project="tokopedia">
+                <img src="images/tokopedia_sentiment.jpg" alt="" width="92" height="60">
+                <span><strong>Tokopedia Review Sentiment</strong><span>Customer satisfaction from product reviews</span></span>
+              </button>
+            </li>
+            <li data-category="analytics">
+              <button type="button" class="project-row open-project" data-project="politikcheck">
+                <img src="images/politikcheck_preview.png" alt="" width="92" height="60">
+                <span><strong>PolitikCheck Hoax Detector</strong><span>Political news classified as valid or hoax</span></span>
+              </button>
+            </li>
+          </ul>
+          <a class="all-cases" href="data-analyst.html">Read the data case studies <i class="fa-solid fa-arrow-right"></i></a>
+        </section>
+      </div>
+
+      <div class="lower">
+        <section class="panel demo">
+          <div class="panel-head"><h2 class="hand">try my thesis method</h2><span class="mono">MFEP</span></div>
+          <p>Move the sliders to see how weighted factors become a dropout risk level.</p>
+          <label for="f-grade"><span>Average grade</span><output id="o-grade" for="f-grade"></output></label>
+          <input type="range" id="f-grade" min="0" max="100" value="72">
+          <label for="f-attend"><span>Attendance</span><output id="o-attend" for="f-attend"></output></label>
+          <input type="range" id="f-attend" min="0" max="100" value="85">
+          <label for="f-socio"><span>Socio-economic condition</span><output id="o-socio" for="f-socio"></output></label>
+          <input type="range" id="f-socio" min="0" max="100" value="60">
+          <div class="demo-result" aria-live="polite">
+            <strong id="demo-level"></strong>
+            <span class="mono" id="demo-formula"></span>
+          </div>
+          <p class="demo-note">Simplified demo. The weights and risk limits here are illustrative, not the ones used in the thesis.</p>
+        </section>
+
+        <section class="panel">
+          <div class="panel-head"><h2 class="hand">certificates and achievements</h2></div>
+          <ul class="entries">
+            <li><h3>BNSP ICT Project Manager</h3><span class="mono">2025</span></li>
+            <li><h3>FIND-IT UGM</h3><span class="mono">2025</span><p>Finalist / competitor in the national IT competition by Universitas Gadjah Mada.</p></li>
+            <li><h3>P2MW National</h3><span class="mono">2025</span><p>Student Entrepreneurship Development Program by the Ministry of Education and Culture.</p></li>
+            <li><h3>Advanced Topics & Future Trends in Database Technologies</h3><span class="mono">UC Boulder, 2025</span></li>
+            <li><h3>Global Supply Chain Management</h3><span class="mono">FIA Business School, 2025</span></li>
+          </ul>
+        </section>
+
+        <section class="panel">
+          <div class="panel-head"><h2 class="hand">my communities</h2></div>
+          <ul class="entries">
+            <li><h3>Secretary, Lab Governance & IT Infrastructure UNAND</h3><span class="mono">May 2025 - Mar 2026</span></li>
+            <li><h3>Core Member of Marketing Division, Metro Software</h3><span class="mono">2025</span></li>
+            <li><h3>PR & Media Coordinator, Basic Computing Lab</h3><span class="mono">2024 - 2025</span></li>
+            <li><h3>Coach & Delegate, AIESEC Future Leaders in UNAND</h3><span class="mono">2023 - 2025</span></li>
+            <li><h3>Teaching Volunteer, FTI Mengajar</h3><span class="mono">2024</span></li>
+            <li><h3>PR & Media Coordinator, HMSI Creative Media Division</h3><span class="mono">2023 - 2024</span></li>
+            <li><h3>Core Member UI/UX, GDSC UNAND</h3><span class="mono">2023 - 2024</span></li>
+          </ul>
+        </section>
+      </div>
+    </main>
+
+    <footer class="page-foot">&copy; 2026 Rahma Aurelia Zami. Bogor, West Java.</footer>
+  </div>
+
+  <div id="project-modal" class="modal" role="dialog" aria-modal="true" aria-label="Project details">
+    <div class="modal-content glass-card">
+      <button type="button" class="close-modal" id="close-modal" aria-label="Close project details">&times;</button>
+      <div id="modal-body-content"></div>
+    </div>
+  </div>
+
+  <script src="script.js?v=2.4"></script>
+</body>
+</html>
