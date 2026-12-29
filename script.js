@@ -50,252 +50,489 @@ document.addEventListener('DOMContentLoaded', () => {
   const modalBodyContent = document.getElementById('modal-body-content');
   const openProjectBtns = document.querySelectorAll('.open-project');
 
+  // Every project uses the same case study layout. Sections without data are skipped.
   const projectDetails = {
     'simonika': {
       title: 'SIMONIKA: Performance and Budget Monitoring System',
+      subtitle: 'A web-based system that replaces manual spreadsheet reporting with one place to record, approve, and monitor performance and budget realization.',
       image: 'images/simonika_dashboard.jpg',
-      tags: ['Web App', 'Laravel 12', 'Filament'],
-      metadata: {
-        team: 'System Analyst & Web Developer Intern, coordinating 10 stakeholders',
-        method: 'Stakeholder interviews, business process flows, Jira tracking',
-        tools: 'Laravel 12, Filament, MySQL, Jira'
-      },
-      problem: 'PPSDMAP, a human resources development center in the Ministry of Transportation, reported its performance and budget manually in Google Sheets.',
-      actions: [
-        'Managed the 3-month development and delivered weekly progress reports to supervisors and end users.',
-        'Defined the scope through interviews and official documents, then produced the blueprint and business process flows.',
-        'Designed a 5-stage approval workflow for 6 user roles.',
-        'Validated the calculation logic against the official indicator manual.',
-        'Ran user testing with 60+ test scenarios before rollout.'
+      meta: [
+        ['Role', 'Project Management · System Analysis · Development · Testing'],
+        ['Duration', '3 Months'],
+        ['Tools & Technologies', 'Laravel 12 · Filament · MySQL · Jira'],
+        ['Organization', 'PPSDMAP, Ministry of Transportation (Internship)'],
+        ['Stakeholders', '10 stakeholders coordinated']
       ],
-      result: 'Delivered a deploy-ready system on schedule. It now serves 10 users.',
-      impacts: [
-        'Made reporting faster than the manual spreadsheet process.',
-        'Caught a weighting error in a composite indicator (70:30 instead of 40:60) before it reached official reports.'
-      ]
+      challenge: 'PPSDMAP, a human resources development center in the Ministry of Transportation, reported its performance and budget manually in Google Sheets. Figures were compiled by hand, and there was no built-in approval flow.',
+      goal: 'To develop one system where each unit reports its indicators, leaders review them in order, and achievement is calculated from the reported data.',
+      roleIntro: 'I managed the 3-month development from scope definition to user testing, coordinated 10 stakeholders, and worked as both system analyst and web developer.',
+      role: [
+        'Defining the scope through interviews and official documents',
+        'Producing the system blueprint and business process flows',
+        'Designing a 5-stage workflow for 6 user roles',
+        'Developing the system with Laravel and Filament',
+        'Validating the calculation logic against the official indicator manual',
+        'Planning and tracking tasks and issues in Jira',
+        'Delivering weekly progress reports to supervisors and end users',
+        'Managing scope changes as rules and deadlines evolved',
+        'Running user testing before rollout'
+      ],
+      requirements: [
+        'Performance Indicator & Target Management',
+        'Monthly Report Entry with Supporting Evidence',
+        'Multi-Stage Report Approval',
+        'Return for Revision with Required Notes',
+        'Budget Ceiling & Realization Monitoring',
+        'Fund Disbursement Targets',
+        'Role-Based Dashboards & Access Control',
+        'Reporting Schedule & Deadline Reminders'
+      ],
+      flow: [
+        ['fa-file-pen', 'PIC submits report'],
+        ['fa-user-check', 'Head of Division'],
+        ['fa-users', 'General Affairs Team Lead'],
+        ['fa-user-tie', 'Head of General Affairs'],
+        ['fa-lock', 'Head of Center: final']
+      ],
+      flowNote: 'The first three reviewers can return a report with a required note. The PIC then revises and submits it again. Units without a division head go straight to the General Affairs Team Lead.',
+      design: 'The dashboard gives each role a view of the indicators, budget, and reports that need their attention.',
+      development: [
+        'Built calculations for several indicator types: totals, document counts, latest index scores, and weighted composites.',
+        'Kept cumulative figures accurate by using the latest reported value instead of adding the same figures twice.',
+        'Checked the user role and report status on every approval, and recorded each decision with its reviewer, note, and time.'
+      ],
+      testing: [
+        ['User Testing', '60+ test scenarios'],
+        ['Calculation Review', 'Checked against the official indicator manual'],
+        ['Key Finding', 'A composite indicator was weighted 70:30 instead of 40:60. It was corrected before reaching official reports.']
+      ],
+      outcome: 'Delivered a deploy-ready system on schedule. It now serves 10 users and makes reporting faster than the manual spreadsheet process.',
+      reflection: 'This project taught me to check every formula against its official source. A system can run without errors and still report the wrong number.'
     },
     'sirena': {
-      title: 'SIRENA: Sistem Perencanaan Anggaran (Budget Planning System)',
+      title: 'SIRENA: Budget Planning System',
+      subtitle: 'Sistem Perencanaan Anggaran, a web-based system for preparing, reviewing, and combining work unit budget plans into the yearly budget ceiling.',
       image: 'images/sirena_login.jpg',
-      tags: ['Web App', 'Laravel 12', 'Vue', 'Inertia.js'],
-      metadata: {
-        team: 'System Analyst & Web Developer Intern (PPSDMAP)',
-        method: 'Role-based approval workflow with automated feature tests',
-        tools: 'Laravel 12, Vue, Inertia.js, PhpSpreadsheet, Dompdf'
-      },
-      problem: 'Work units at PPSDMAP need to prepare detailed budget plans (RAB), have them reviewed, and combine them into the yearly budget ceiling (pagu).',
-      actions: [
-        'Built budget plan entry with automatic volume and total calculations.',
-        'Implemented submission, approval, return with notes, and final acceptance for each role.',
-        'Added versioned budget ceiling stages, from initial needs to allocation.',
-        'Added activity logs and Excel and PDF report exports.'
+      meta: [
+        ['Role', 'System Analysis · Development · Testing'],
+        ['Tools & Technologies', 'Laravel 12 · Vue · Inertia.js'],
+        ['Organization', 'PPSDMAP, Ministry of Transportation (Internship)'],
+        ['User Roles', 'Admin · Unit PIC · Division Head · Leadership']
       ],
-      result: 'Developed one workspace that covers budget entry, approval, budget ceilings, and reports.',
-      impacts: [
-        'Every status change is recorded with the user, notes, and total, so the review history can be traced.',
-        'Accepted budget plans lock once the budget ceiling is set.'
-      ]
+      challenge: 'Work units at PPSDMAP need to prepare detailed budget plans (RAB), have them reviewed, and combine them into the yearly budget ceiling (pagu). Each step depends on accurate totals and a clear review status.',
+      goal: 'To cover budget entry, approval, budget ceilings, and reporting in one workspace with a traceable history.',
+      roleIntro: 'I translated the budget planning process into system rules, then built and tested the application.',
+      role: [
+        'Mapping the budget plan statuses and who can change them',
+        'Designing the database for budget codes, plans, and ceilings',
+        'Developing features with Laravel, Vue, and Inertia.js',
+        'Building Excel and PDF report exports',
+        'Writing automated feature tests for the main business rules'
+      ],
+      requirements: [
+        'Budget Plan Entry with Automatic Totals',
+        'Submission & Approval Workflow',
+        'Return with Notes per Item',
+        'Versioned Budget Ceiling Stages',
+        'Attachments & Copy from Last Year',
+        'Reference Data Management',
+        'Activity Log',
+        'Excel & PDF Reports'
+      ],
+      flow: [
+        ['fa-file-pen', 'PIC drafts plan'],
+        ['fa-paper-plane', 'Submitted'],
+        ['fa-user-check', 'Division Head approves'],
+        ['fa-clipboard-check', 'Admin accepts'],
+        ['fa-coins', 'Budget ceiling'],
+        ['fa-file-export', 'Reports']
+      ],
+      flowNote: 'The budget ceiling moves through four stages: needs (Kebutuhan), indicative (Indikatif), budget (Anggaran), and allocation (Alokasi). Each stage can have revisions with a recorded reason.',
+      design: 'One login page leads each user to the menus that match their role.',
+      development: [
+        'Defined every status change in one workflow service, including who may do it and from which status.',
+        'Blocked empty plans and submissions after the input deadline.',
+        'Locked accepted plans once the needs-stage ceiling is set, so later figures keep a stable base.',
+        'Recorded each status change with the user, note, and total.'
+      ],
+      testingHead: ['Automated Tests', 'What They Check'],
+      testing: [
+        ['Approval Flow', 'Submit, return, approve, and accept, including rejected access'],
+        ['Calculation', 'Volume and totals without unwanted rounding'],
+        ['Budget Ceiling', 'Four stages, revisions, and locked final versions'],
+        ['Access Control', 'Each role opens only its own pages and unit data'],
+        ['Reports', 'Combined filters and Excel and PDF downloads']
+      ],
+      outcome: 'Developed one workspace that covers budget entry, approval, budget ceilings, and reports. The review history of each plan can be traced from draft to acceptance.',
+      reflection: 'I learned to agree on the business rules first. Once it was clear who could change a budget plan and when, the features and tests were much easier to build.'
     },
     'dropout': {
-      title: 'Predictive Student Retention System (SPK-MFEP)',
+      title: 'Student Dropout Risk Decision Support System',
+      subtitle: 'A web-based decision support system that helps an elementary school identify students at risk of dropping out and choose a follow-up.',
       image: 'images/project1.png?v=1.2',
-      tags: ['Web App', 'Laravel', 'Blade'],
-      metadata: {
-        team: 'Individual (Thesis Project)',
-        method: 'Multi-Factor Evaluation Process (MFEP)',
-        dataset: 'Student Academic & Attendance Records',
-        tools: 'Laravel, PHP, MySQL, Blade Template'
-      },
-      problem: 'SDN 11 Kampung Batu Dalam, an elementary school, needed an objective way to identify students at risk of dropping out. Manually reviewing student records is time-consuming and prone to human oversight.',
-      actions: [
-        'Coded a Decision Support System (DSS) using the MFEP algorithm.',
-        'Preprocessed student attendance and academic scores.',
-        'Set evaluation weights to calculate individual risk factors.'
+      meta: [
+        ['Role', 'System Analysis · Development (Individual)'],
+        ['Duration', 'Nov 2025 - Jun 2026'],
+        ['Tools & Technologies', 'Laravel · Blade · MySQL'],
+        ['Method', 'Multi-Factor Evaluation Process (MFEP)'],
+        ['Project', 'Undergraduate Thesis, Universitas Andalas'],
+        ['Dataset', '200+ academic records']
       ],
-      result: 'Deployed a responsive web portal displaying student risk lists, academic statistics, and warning categories.',
-      impacts: [
-        'Reduced assessment reviews from weeks of manual sorting to minutes.',
-        'Enabled early guidance counseling interventions for high-risk profiles.'
-      ]
+      challenge: 'SDN 11 Kampung Batu Dalam, an elementary school, needed an objective way to identify students at risk of dropping out. Reviewing records by hand takes time, and warning signs can be missed.',
+      goal: 'To score each student with the same weighted criteria, group them by risk level, and suggest a suitable follow-up.',
+      roleIntro: 'I completed this thesis project individually, from studying the school’s needs to building the system.',
+      role: [
+        'Identifying the criteria that affect dropout risk',
+        'Translating the MFEP method into system calculations',
+        'Designing the database and user access',
+        'Developing the application with Laravel',
+        'Processing student grade and attendance records'
+      ],
+      requirements: [
+        'Student, Class & Subject Data',
+        'Grade & Attendance Import',
+        'Configurable Criteria & Weights',
+        'MFEP Risk Calculation',
+        'Risk Ranking & Dominant Factor',
+        'Follow-Up Recommendations',
+        'Comments between Teacher & Principal',
+        'PDF Report'
+      ],
+      flow: [
+        ['fa-file-import', 'Import records'],
+        ['fa-eye', 'Preview data'],
+        ['fa-calculator', 'MFEP calculation'],
+        ['fa-ranking-star', 'Risk ranking'],
+        ['fa-comments', 'Follow-up'],
+        ['fa-file-pdf', 'Report']
+      ],
+      flowNote: 'The system has three roles: admin manages master data, homeroom teachers import records and run the analysis, and the principal reviews the results.',
+      design: 'The interface presents risk lists, academic statistics, and warning categories so teachers can see who needs attention first.',
+      development: [
+        'Used four main criteria: average grade, absences, parents’ occupation, and parents’ education.',
+        'Converted each criterion to a 1 to 5 scale, divided it by 5, then multiplied it by the criterion weight.',
+        'Added the weighted scores and grouped students into risk categories with quartiles.',
+        'Identified the dominant factor for each student and matched it with a recommendation.'
+      ],
+      testing: [['Validation', 'Risk classifications checked against the documented requirements']],
+      outcome: 'Built a working web system that turns student records into a risk list, a dominant factor, and a recommended follow-up for each student.',
+      reflection: 'I learned that a score is only useful when people can understand it. Showing the dominant factor gives teachers a clear place to start.'
     },
     'cloud-task': {
-      title: 'Stateless Enterprise Task Manager API',
+      title: 'Task Manager API',
+      subtitle: 'A lightweight REST API for creating, reading, updating, and deleting tasks, built for a cloud computing course.',
       image: 'images/project2.png?v=1.2',
-      tags: ['Backend API', 'Node.js', 'Cloud Computing'],
-      metadata: {
-        team: 'Individual (Cloud Course Project)',
-        method: 'RESTful API Design & Stateless Middleware',
-        dataset: 'Dynamic Task Records',
-        tools: 'Node.js, Express, Javascript'
-      },
-      problem: 'Developing lightweight APIs that track tasks asynchronously requires clean security CORS policies and stateless request validation.',
-      actions: [
-        'Created Express server endpoints with full CRUD capabilities.',
-        'Structured middleware layers for input sanitation.',
-        'Handled client authentication and identification using UUIDs.'
+      meta: [
+        ['Role', 'Backend Development (Individual)'],
+        ['Tools & Technologies', 'Node.js · Express · UUID · CORS'],
+        ['Project', 'Cloud Computing Course']
       ],
-      result: 'Implemented a fast, stateless, and secure RESTful backend interface.',
-      impacts: [
-        'Provided reusable stateless endpoints that streamline frontend integrations.',
-        'Minimized development overhead for client-side task operations.'
-      ]
-    },
-    'wsa-telkom': {
-      title: 'WSA Telecom Integration & Ticket Monitor',
-      image: 'images/project3.png?v=1.2',
-      tags: ['Web App', 'Telkom Enterprise', 'Laravel'],
-      metadata: {
-        team: '3-member cross-functional team (PT Telkom Internship)',
-        method: 'Full Stack Web Development & Database Indexing',
-        dataset: 'System integration nodes and ticket logs',
-        tools: 'Laravel, PHP, MySQL'
-      },
-      problem: 'Real-time integration and network node logs at PT Telkom were scattered, making node error tracking delayed.',
-      actions: [
-        'Developed a centralized integration dashboard using Laravel.',
-        'Indexed database queries to search and sort ticket records quickly.',
-        'Designed real-time controller logs to aggregate server state.'
+      challenge: 'A to-do application needs a backend that a separate frontend can call, with predictable responses and clear errors.',
+      goal: 'To build a small REST API with full task management and a consistent response format, ready to run in a cloud environment.',
+      roleIntro: 'I designed and built the backend individually.',
+      role: [
+        'Designing the API endpoints and task structure',
+        'Developing the CRUD operations with Express',
+        'Validating required fields',
+        'Handling errors and unknown endpoints'
       ],
-      result: 'Implemented a clean monitoring interface displaying live network tickets and node operational states.',
-      impacts: [
-        'Accelerated coordination between technical divisions.',
-        'Prevented system synchronization lags and shortened reaction times.'
-      ]
+      requirements: [
+        'List All Tasks',
+        'Create a Task',
+        'View a Task by ID',
+        'Update a Task',
+        'Delete a Task',
+        'Consistent Success & Error Responses'
+      ],
+      flow: [
+        ['fa-display', 'Client'],
+        ['fa-shield-halved', 'CORS & JSON'],
+        ['fa-route', 'Express route'],
+        ['fa-list-check', 'Validation'],
+        ['fa-code', 'JSON response']
+      ],
+      development: [
+        'Gave each new task a unique ID with UUID and a creation time.',
+        'Returned clear 400 and 404 errors for missing fields and unknown tasks.',
+        'Read the port from an environment variable so the hosting service can set it.',
+        'Stored tasks in memory to keep the course project simple. Data resets when the server restarts.'
+      ],
+      outcome: 'Completed a working REST API with five task operations that a frontend can use directly.',
+      reflection: 'This project helped me understand how a frontend and backend communicate. The next step would be a database, so tasks remain after a restart.'
     },
-
     'siaga': {
-      title: 'SIAGA Sentiment & Issue Tracker',
+      title: 'SIAGA: Student Issue and Sentiment Tracker',
+      subtitle: 'Sistem Isu dan Aspirasi Gawat Akademik, a web-based system that helps the student executive body monitor student opinions and academic issues.',
       image: 'images/siaga_preview.png',
-      tags: ['Data Analytics', 'Sentiment Analysis', 'Python'],
-      metadata: {
-        team: 'Individual (BEM KM UNAND)',
-        method: 'Sentiment Analysis & Early Warning Thresholds',
-        dataset: 'Student opinion records and survey entries',
-        tools: 'Python, Excel'
-      },
-      problem: 'The student executive body (BEM KM UNAND) struggled to monitor public opinions and spot student complaints about faculty policies.',
-      actions: [
-        'Designed a Python opinion parser and calculated sentiment percentages.',
-        'Established threshold warnings for negative trend detection.',
-        'Created visual feedback metrics grouped per faculty.'
+      meta: [
+        ['Role', 'Data Analysis · Development (Individual)'],
+        ['Tools & Technologies', 'Python · Excel'],
+        ['Method', 'Sentiment Analysis · Warning Thresholds'],
+        ['Organization', 'BEM KM Universitas Andalas'],
+        ['Dataset', 'Student opinions and survey entries']
       ],
-      result: 'Generated a live sentiment database categorized by faculty and issue urgency.',
-      impacts: [
-        'Shortened issue collection times, allowing faster academic policy discussions.',
-        'Automated sentiment classification of unstructured feedback text.'
-      ]
+      challenge: 'The student executive body (BEM KM UNAND) struggled to monitor public opinion and spot student complaints about faculty policies.',
+      goal: 'To turn unstructured student feedback into sentiment figures per faculty and flag issues that need attention.',
+      role: [
+        'Preparing student opinion data',
+        'Developing the opinion parser and sentiment calculation in Python',
+        'Setting thresholds for negative sentiment warnings',
+        'Creating visual summaries per faculty'
+      ],
+      requirements: ['CSV & Excel Upload', 'Issues & Topics per Faculty', 'Early Warning Alerts', 'Follow-Up Recommendations'],
+      flow: [
+        ['fa-file-arrow-up', 'Upload data'],
+        ['fa-filter', 'Parse opinions'],
+        ['fa-face-smile', 'Sentiment'],
+        ['fa-bell', 'Threshold check'],
+        ['fa-chart-column', 'Dashboard']
+      ],
+      design: 'The dashboard groups issues and trending topics by faculty.',
+      development: [
+        'Calculated sentiment percentages from the parsed opinions.',
+        'Triggered a warning when negative sentiment passes a set threshold.',
+        'Linked negative feedback to follow-up recommendations.'
+      ],
+      outcome: 'Produced a dashboard that organizes student sentiment by faculty and issue urgency, giving the organization a clearer basis for discussing academic policy.'
     },
     'databencana': {
-      title: 'DataBencana Dashboard',
+      title: 'DataBencana: Global Disasters, 1900 to 2021',
+      subtitle: 'An interactive dashboard for exploring more than a century of natural disaster records.',
       image: 'images/databencana_preview.png',
-      tags: ['Data Analytics', 'Visualization', 'Python'],
-      metadata: {
-        team: 'Individual',
-        method: 'Geographic Mapping & Time Series Plotting',
-        dataset: 'Global disaster entries (1900 - 2021)',
-        tools: 'Python (Pandas/Plotly)'
-      },
-      problem: 'Over 120 years of global natural disaster records are too complex to query or inspect for policy preparation without geographic plotting.',
-      actions: [
-        'Wrangled and filtered public data entries using Pandas.',
-        'Geocoded coordinates and plotted map markers with Plotly.',
-        'Compiled timelines displaying victim rates and relief distributions.'
+      meta: [
+        ['Role', 'Data Analysis · Visualization (Individual)'],
+        ['Tools & Technologies', 'Python · Pandas · Plotly'],
+        ['Method', 'Geographic Mapping · Time Series'],
+        ['Dataset', 'NASA EOSDIS and public disaster records']
       ],
-      result: 'Constructed an interactive web dashboard for natural disaster trends.',
-      impacts: [
-        'Streamlined access to global disaster histories, improving data exploratory speed.',
-        'Synthesized dense multi-decade global logs into accessible charts.'
-      ]
+      challenge: 'Over 120 years of global disaster records are difficult to understand in table form, especially when comparing places, periods, and disaster types.',
+      goal: 'To make the records easy to explore through maps, timelines, and filters.',
+      role: [
+        'Cleaning and filtering the public dataset',
+        'Preparing location data for mapping',
+        'Designing the charts and filters',
+        'Developing the interactive dashboard'
+      ],
+      requirements: ['Disaster Location Map', 'Trends over Time', 'Filter by Disaster Type', 'Casualty & Financial Impact'],
+      flow: [
+        ['fa-database', 'Public data'],
+        ['fa-broom', 'Clean with Pandas'],
+        ['fa-location-dot', 'Map locations'],
+        ['fa-chart-line', 'Plot trends'],
+        ['fa-sliders', 'Explore']
+      ],
+      design: 'Maps show where disasters happened, while timelines show how their scale and impact changed.',
+      development: [
+        'Processed the records with Pandas.',
+        'Plotted latitude and longitude markers with Plotly.',
+        'Built timelines for casualties, financial impact, and aid distribution.'
+      ],
+      outcome: 'Built an interactive dashboard that lets users explore global disaster patterns by location, period, and type.'
     },
     'elistrik': {
-      title: 'E-Listrik EV Sentiment',
+      title: 'E-Listrik: EV Policy Sentiment Analysis',
+      subtitle: 'A sentiment classifier for YouTube comments about electric vehicle incentive policies in Indonesia.',
       image: 'images/elistrik_sentiment.jpg',
-      tags: ['Data Analytics', 'Naive Bayes', 'NLP'],
-      metadata: {
-        team: 'Individual',
-        method: 'Indonesian Text Preprocessing & Naive Bayes',
-        dataset: 'Comment records regarding EV policies',
-        tools: 'Python, Excel'
-      },
-      problem: 'Reviewing thousands of comment strings manually to gauge response toward electric vehicle policies is slow and scale-limited.',
-      actions: [
-        'Preprocessed comments by removing symbols, normalization, and stemming.',
-        'Trained a Multinomial Naive Bayes model to categorize comments.',
-        'Validated results using K-fold Cross Validation.'
+      meta: [
+        ['Role', 'Data Analysis · Machine Learning (Individual)'],
+        ['Tools & Technologies', 'Python · Excel'],
+        ['Method', 'Multinomial Naive Bayes'],
+        ['Dataset', 'YouTube comments on EV policy']
       ],
-      result: 'Classed public opinion comments into positive, negative, and neutral metrics.',
-      impacts: [
-        'Automated policy feedback analysis, replacing weeks of manual categorization.',
-        'Provided statistical distribution charts mapping overall public responses.'
-      ]
+      challenge: 'Reading a large number of comments manually to understand the public response to electric vehicle policies is slow and hard to scale.',
+      goal: 'To classify comments as positive, neutral, or negative and summarize the public response.',
+      role: [
+        'Preparing Indonesian comment data',
+        'Building the text preprocessing steps',
+        'Training the Naive Bayes model',
+        'Evaluating and visualizing the results'
+      ],
+      flow: [
+        ['fa-comments', 'Comments'],
+        ['fa-broom', 'Clean text'],
+        ['fa-scissors', 'Stopwords & stemming'],
+        ['fa-brain', 'Naive Bayes'],
+        ['fa-chart-pie', 'Sentiment']
+      ],
+      design: 'Charts show the share of each sentiment so the overall response can be read quickly.',
+      development: [
+        'Removed symbols, normalized words, removed stopwords, and applied Indonesian stemming.',
+        'Trained a Multinomial Naive Bayes model with three sentiment labels.'
+      ],
+      testing: [['Model Evaluation', 'K-fold cross-validation']],
+      outcome: 'Produced a model and visual summary that group public comments into positive, neutral, and negative sentiment.'
     },
     'heartcare': {
-      title: 'HeartCare AI Heart Risk Predictor',
+      title: 'HeartCare AI: Heart Disease Risk Prediction',
+      subtitle: 'A web application that estimates heart disease risk from health measurements with a Random Forest model.',
       image: 'images/heartcare_age_risk.jpg',
-      tags: ['Data Analytics', 'Random Forest', 'Web App'],
-      metadata: {
-        team: 'Individual',
-        method: 'Random Forest Machine Learning Model',
-        dataset: 'Patient clinical parameters',
-        tools: 'Python, Flask, Random Forest Classifier'
-      },
-      problem: 'Diagnostic heart disease risk predictions are hard to aggregate quickly from multiple patient test values without automated guidance.',
-      actions: [
-        'Trained a Random Forest classifier model on patient metrics.',
-        'Developed a web form taking inputs like age, cholesterol, and EKG data.',
-        'Designed logic to compute risk probability percentages instantly.'
+      meta: [
+        ['Role', 'Machine Learning · Web Development (Individual)'],
+        ['Tools & Technologies', 'Python · Flask'],
+        ['Method', 'Random Forest Classifier'],
+        ['Dataset', 'Patient clinical parameters']
       ],
-      result: 'Designed a web tool displaying heart risk probability percentages and factor weightings.',
-      impacts: [
-        'Provided medical support staff with quick risk pre-screeners.',
-        'Visualized risk correlations and age histograms to assist analysis.'
-      ]
+      challenge: 'Heart disease risk depends on several health measurements, which are difficult to weigh together without a model.',
+      goal: 'To estimate risk from a simple health form and show the factors behind the prediction.',
+      role: [
+        'Exploring patient health data',
+        'Training the Random Forest model',
+        'Developing the web form and prediction page',
+        'Visualizing risk patterns and influential factors'
+      ],
+      requirements: ['Health Data Form', 'Risk Probability', 'Influential Factors', 'Data Visualization'],
+      flow: [
+        ['fa-heart-pulse', 'Health data'],
+        ['fa-brain', 'Random Forest'],
+        ['fa-percent', 'Risk probability'],
+        ['fa-chart-column', 'Factors']
+      ],
+      design: 'The chart above shows how heart disease risk is distributed across age groups.',
+      development: [
+        'Used inputs such as age, blood pressure, cholesterol, and EKG results.',
+        'Connected the trained model to a Flask web form.',
+        'Added histograms and correlation charts to explain the data.'
+      ],
+      outcome: 'Built a web tool that shows a risk percentage and its main factors. It is a learning project, not a replacement for a medical diagnosis.'
     },
     'tokopedia': {
-      title: 'Tokopedia Reviews Analysis',
+      title: 'Tokopedia Review Sentiment Analysis',
+      subtitle: 'A text analysis project that looks for customer satisfaction factors in e-commerce product reviews.',
       image: 'images/tokopedia_sentiment.jpg',
-      tags: ['Data Analytics', 'Big Data', 'E-Commerce'],
-      metadata: {
-        team: 'Individual',
-        method: 'Text Mining & Rating Correlations',
-        dataset: 'E-commerce customer feedback comments',
-        tools: 'Python, Excel'
-      },
-      problem: 'Large e-commerce platforms receive too many product reviews to read, leaving product errors unnoticed.',
-      actions: [
-        'Parsed unstructured e-commerce review log datasets.',
-        'Coded text mining algorithms to extract reviewer complaint trends.',
-        'Correlated text analysis with star rating points.'
+      meta: [
+        ['Role', 'Data Analysis (Individual)'],
+        ['Tools & Technologies', 'Python · Excel'],
+        ['Method', 'Text Mining · Rating Correlation'],
+        ['Dataset', 'Product reviews and star ratings']
       ],
-      result: 'Compiled structured statistics mapping common satisfaction factors.',
-      impacts: [
-        'Identified target areas for quality assurance and customer support.',
-        'Supplied data-driven recommendations to optimization divisions.'
-      ]
+      challenge: 'E-commerce platforms receive too many product reviews to read one by one, so recurring complaints can go unnoticed.',
+      goal: 'To find what customers praise or complain about and compare it with their star ratings.',
+      role: [
+        'Preparing unstructured review data',
+        'Extracting common complaints and praised features',
+        'Comparing review sentiment with star ratings',
+        'Summarizing the findings into recommendations'
+      ],
+      flow: [
+        ['fa-star', 'Reviews'],
+        ['fa-broom', 'Prepare text'],
+        ['fa-magnifying-glass-chart', 'Text mining'],
+        ['fa-scale-balanced', 'Compare ratings'],
+        ['fa-lightbulb', 'Recommendations']
+      ],
+      design: 'The visualization summarizes review sentiment so patterns are easier to compare.',
+      development: [
+        'Parsed review text to find recurring customer concerns.',
+        'Compared text sentiment with the star rating of each review.'
+      ],
+      outcome: 'Compiled the main satisfaction factors and complaint patterns into a report with recommendations.'
     },
     'politikcheck': {
-      title: 'PolitikCheck Hoax Detector',
+      title: 'PolitikCheck: Political Hoax Detector',
+      subtitle: 'A machine learning web interface that classifies Indonesian political news as valid or hoax.',
       image: 'images/politikcheck_preview.png',
-      tags: ['Data Analytics', 'Machine Learning', 'Misinformation'],
-      metadata: {
-        team: 'Individual',
-        method: 'Supervised Classifier & Confusion Matrix Calculation',
-        dataset: 'Online news articles and statements',
-        tools: 'Python, Excel, Machine Learning Model'
-      },
-      problem: 'Fake news spreads fast during political campaigns, requiring automated filters to flag hoaxes.',
-      actions: [
-        'Coded a supervised text classification model.',
-        'Structured dynamic Excel sheet uploads for real-time testing.',
-        'Generated validation matrix charts and precision score outputs.'
+      meta: [
+        ['Role', 'Machine Learning · Development (Individual)'],
+        ['Tools & Technologies', 'Python · Excel'],
+        ['Method', 'Supervised Text Classification'],
+        ['Dataset', 'Online political news and statements']
       ],
-      result: 'Developed a web tool displaying hoax/valid probability ratios.',
-      impacts: [
-        'Guided fact-checking validation workflows, shortening review times.',
-        'Enabled users to check political news validity interactively.'
-      ]
+      challenge: 'False political news can spread quickly, and checking many entries manually takes time.',
+      goal: 'To help users screen political news by classifying each entry as valid or hoax.',
+      role: [
+        'Preparing Indonesian political news data',
+        'Training the text classification model',
+        'Developing the dataset upload and result pages',
+        'Evaluating the model'
+      ],
+      requirements: ['Excel Dataset Upload', 'Valid or Hoax Classification', 'Model Evaluation Charts', 'News Summary & Hoax Ratio'],
+      flow: [
+        ['fa-file-excel', 'Upload news'],
+        ['fa-broom', 'Prepare text'],
+        ['fa-brain', 'Classify'],
+        ['fa-shield-halved', 'Valid or hoax'],
+        ['fa-chart-pie', 'Summary']
+      ],
+      design: 'The interface brings classification results and summary figures together on one page.',
+      development: [
+        'Trained a supervised classifier on Indonesian political text.',
+        'Supported Excel uploads to evaluate new entries.'
+      ],
+      testing: [['Model Evaluation', 'Confusion matrix, precision, and recall']],
+      outcome: 'Built a web tool that classifies uploaded news and reports the hoax ratio. The result supports, but does not replace, fact-checking.'
     }
   };
+
+  function renderCaseStudy(p) {
+    const list = items => `<ul>${items.map(i => `<li>${i}</li>`).join('')}</ul>`;
+    const sections = [];
+    const add = (title, body) => sections.push({ title, body });
+
+    add('Overview', `
+      <div class="cs-grid-2">
+        <div class="cs-card"><h4><i class="fa-solid fa-triangle-exclamation"></i> The Challenge</h4><p>${p.challenge}</p></div>
+        <div class="cs-card"><h4><i class="fa-solid fa-bullseye"></i> The Goal</h4><p>${p.goal}</p></div>
+      </div>`);
+    add('My Role', `
+      <div class="cs-card">
+        ${p.roleIntro ? `<p class="cs-lead">${p.roleIntro}</p>` : ''}
+        <h5 class="cs-label">Key Responsibilities</h5>
+        ${list(p.role)}
+      </div>`);
+    if (p.requirements) add('Key Requirements', `
+      <div class="cs-req-grid">${p.requirements.map((r, i) => `
+        <div class="cs-req-card">
+          <div class="req-num">Requirement ${String(i + 1).padStart(2, '0')}</div>
+          <div class="req-title">${r}</div>
+        </div>`).join('')}
+      </div>`);
+    add('System Flow', `
+      <div class="cs-flow-diagram">${p.flow.map(([icon, label]) =>
+        `<div class="cs-flow-step"><i class="fa-solid ${icon}"></i> ${label}</div>`
+      ).join('<span class="cs-flow-arrow">➔</span>')}</div>
+      ${p.flowNote ? `<p class="cs-note">${p.flowNote}</p>` : ''}`);
+    add(p.design ? 'Interface and Visuals' : 'Preview', `
+      <div class="cs-card">
+        <img src="${p.image}" alt="${p.title}" class="modal-img cs-shot">
+        ${p.design ? `<p>${p.design}</p>` : ''}
+      </div>`);
+    add('Development', `<div class="cs-card">${list(p.development)}</div>`);
+    if (p.testing) {
+      const head = p.testingHead || ['Testing', 'Result'];
+      add('Testing', `
+        <div class="cs-card">
+          <table class="cs-testing-table">
+            <thead><tr><th>${head[0]}</th><th>${head[1]}</th></tr></thead>
+            <tbody>${p.testing.map(([a, b]) => `<tr><td><strong>${a}</strong></td><td>${b}</td></tr>`).join('')}</tbody>
+          </table>
+        </div>`);
+    }
+    add('Outcome', `<div class="cs-card"><p>${p.outcome}</p></div>`);
+    if (p.reflection) add('Reflection', `
+      <div class="cs-reflection-card">
+        <h5 class="cs-label">What I Learned</h5>
+        <blockquote>"${p.reflection}"</blockquote>
+      </div>`);
+
+    return `
+      <div class="cs-container">
+        <div class="cs-hero">
+          <h3 class="modal-title">${p.title}</h3>
+          <p class="cs-hero-subtitle">${p.subtitle}</p>
+          <div class="cs-meta-grid">${p.meta.map(([label, value]) =>
+            `<div class="cs-meta-item"><h5>${label}</h5><p>${value}</p></div>`).join('')}
+          </div>
+        </div>
+        ${sections.map((s, i) => `
+        <div class="cs-section">
+          <div class="cs-section-header">
+            <span class="cs-section-num">${String(i + 1).padStart(2, '0')}</span>
+            <h4 class="cs-section-title">${s.title}</h4>
+          </div>
+          ${s.body}
+        </div>`).join('')}
+      </div>`;
+  }
 
   let lastOpened = null;
 
@@ -305,7 +542,7 @@ document.addEventListener('DOMContentLoaded', () => {
       const projId = btn.getAttribute('data-project');
       const data = projectDetails[projId];
 
-      if (data) {
+      if (data || projId === 'wsa-telkom') {
         if (projId === 'wsa-telkom') {
           modalBodyContent.innerHTML = `
             <div class="cs-container">
@@ -317,7 +554,7 @@ document.addEventListener('DOMContentLoaded', () => {
                 <div class="cs-meta-grid">
                   <div class="cs-meta-item">
                     <h5>Role</h5>
-                    <p>System Analysis · UI/UX · Development · Testing</p>
+                    <p>Project Coordination · System Analysis · UI/UX · Development · Testing</p>
                   </div>
                   <div class="cs-meta-item">
                     <h5>Duration</h5>
@@ -366,9 +603,10 @@ document.addEventListener('DOMContentLoaded', () => {
                   <p style="margin-bottom: 1rem; font-weight: 500; color: var(--text-primary);">Throughout the project, I contributed to the end-to-end process from requirement identification and system analysis to interface design, implementation, and testing.</p>
                   <h5 style="color: var(--accent-primary); margin-bottom: 0.8rem; font-size: 0.95rem; text-transform: uppercase; letter-spacing: 0.5px;">Key Responsibilities:</h5>
                   <ul>
-                    <li>Identifying and documenting system requirements</li>
-                    <li>Translating requirements into system functionality</li>
-                    <li>Designing user interfaces and system flows</li>
+                    <li>Coordinating project activities within the team</li>
+                    <li>Identifying and documenting 8 business and user requirements</li>
+                    <li>Translating requirements into functional specifications, process workflows, and technical documentation</li>
+                    <li>Designing 30+ UI screens and system flows</li>
                     <li>Developing system features using Laravel</li>
                     <li>Managing data using MySQL</li>
                     <li>Conducting functional testing</li>
@@ -488,11 +726,11 @@ document.addEventListener('DOMContentLoaded', () => {
                       </tr>
                       <tr>
                         <td><strong>Issues Identified</strong></td>
-                        <td>15 issues logged</td>
+                        <td>15+ issues logged</td>
                       </tr>
                       <tr>
                         <td><strong>Resolution</strong></td>
-                        <td>Debugging & refinement (100% resolved)</td>
+                        <td>15+ issues resolved to support deployment readiness</td>
                       </tr>
                     </tbody>
                   </table>
@@ -521,7 +759,7 @@ document.addEventListener('DOMContentLoaded', () => {
                   <h4 class="cs-section-title">Outcome</h4>
                 </div>
                 <div class="cs-card">
-                  <p>The resulting system provided a centralized platform for monitoring ticket information and progress, while testing helped identify and resolve issues before deployment.</p>
+                  <p>The system was delivered on schedule with 4 functional modules. It provided a centralized platform for monitoring ticket information and progress, while testing helped identify and resolve issues before deployment.</p>
                 </div>
               </div>
 
@@ -539,74 +777,7 @@ document.addEventListener('DOMContentLoaded', () => {
             </div>
           `;
         } else {
-          let tagHTML = '';
-          data.tags.forEach(t => {
-            tagHTML += `<span class="project-tag">${t}</span>`;
-          });
-
-          let actionHTML = '';
-          data.actions.forEach(a => {
-            actionHTML += `<li>${a}</li>`;
-          });
-
-          let impactHTML = '';
-          data.impacts.forEach(i => {
-            impactHTML += `<li>${i}</li>`;
-          });
-
-          modalBodyContent.innerHTML = `
-            <h3 class="modal-title">${data.title}</h3>
-            <div class="modal-tags">${tagHTML}</div>
-            
-            <div class="modal-grid">
-              <!-- Left Column: Image & Meta -->
-              <div>
-                <img src="${data.image}" alt="${data.title}" class="modal-img">
-                
-                <div class="modal-meta-card">
-                  <div class="modal-meta-item">
-                    <div class="modal-meta-label">Role and Team</div>
-                    <div class="modal-meta-value">${data.metadata.team}</div>
-                  </div>
-                  <div class="modal-meta-item">
-                    <div class="modal-meta-label">Method</div>
-                    <div class="modal-meta-value">${data.metadata.method}</div>
-                  </div>
-                  ${data.metadata.dataset ? `<div class="modal-meta-item">
-                    <div class="modal-meta-label">Dataset</div>
-                    <div class="modal-meta-value">${data.metadata.dataset}</div>
-                  </div>` : ''}
-                  <div class="modal-meta-item">
-                    <div class="modal-meta-label">Tools</div>
-                    <div class="modal-meta-value">${data.metadata.tools}</div>
-                  </div>
-                </div>
-              </div>
-              
-              <!-- Right Column: PARI content -->
-              <div>
-                <div class="modal-section">
-                  <div class="modal-section-title"><i class="fa-solid fa-triangle-exclamation"></i> Problem</div>
-                  <p class="modal-desc">${data.problem}</p>
-                </div>
-                
-                <div class="modal-section">
-                  <div class="modal-section-title"><i class="fa-solid fa-gears"></i> Action</div>
-                  <ul class="modal-features">${actionHTML}</ul>
-                </div>
-                
-                <div class="modal-section">
-                  <div class="modal-section-title"><i class="fa-solid fa-square-poll-vertical"></i> Result</div>
-                  <p class="modal-desc">${data.result}</p>
-                </div>
-                
-                <div class="modal-section">
-                  <div class="modal-section-title"><i class="fa-solid fa-circle-check"></i> Impact</div>
-                  <ul class="modal-features">${impactHTML}</ul>
-                </div>
-              </div>
-            </div>
-          `;
+          modalBodyContent.innerHTML = renderCaseStudy(data);
         }
 
         projectModal.style.display = 'flex';
